@@ -54,8 +54,12 @@
                         <tr>
                             <td><?php echo $no;?></td>
                             <td><?php echo $row['nm_bank'];?></td>
-                            <td><?php echo $row['nm_basingkatan_banknk'];?></td>
-                            <td>edit | hapus</td>
+                            <td><?php echo $row['singkatan_bank'];?></td>
+                            <td>
+                                <a href="index.php?page=halaman/bank/edit&id=<?php echo $row['id_bank']?>">edit</a> 
+                                | 
+                                <a href="index.php?page=halaman/bank/hapus&id=<?php echo $row['id_bank']?>">hapus</a>
+                            </td>
                         </tr>
                         <?php $no++; }?>
                     </tbody>
