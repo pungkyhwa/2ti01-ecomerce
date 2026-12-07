@@ -17,7 +17,7 @@
               <div class="col-sm-6">
                 <nav aria-label="breadcrumb">
                   <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="index.php?page=home">Home</a></li>
+                    <li class="breadcrumb-item"><a href="media.php?page=home">Home</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Edit model</li>
                   </ol>
                 </nav>
@@ -72,7 +72,7 @@ if(isset($_POST['submit'])){
 
   $query = mysqli_query($conn,"UPDATE model_barang SET nm_model='$nm_model',keterangan='$keterangan' WHERE id_model='$id'");
 
-  echo "<script type='text/javascript'>alert('berhasil di input ');  window.location.href = 'index.php?page=halaman/model/tampil'; </script>";
+  echo "<script type='text/javascript'>alert('berhasil di input ');  window.location.href = 'media.php?page=halaman/model/tampil'; </script>";
   
 }
 ?>

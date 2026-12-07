@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE | Dashboard v3</title>
+    <title>AdminLTE 4 | Login Page</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE | Dashboard v3" />
+    <meta name="title" content="AdminLTE 4 | Login Page" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -69,7 +69,7 @@
     <!--begin::Accessibility Features-->
     <!-- Skip links will be dynamically added by accessibility.js -->
     <meta name="supported-color-schemes" content="light dark" />
-    <link rel="preload" href="./css/adminlte.css" as="style" />
+    <link rel="preload" href="css/adminlte.css" as="style" />
     <!--end::Accessibility Features-->
 
     <!--begin::Fonts-->
@@ -100,32 +100,80 @@
     <!--end::Third Party Plugin(Bootstrap Icons)-->
 
     <!--begin::Required Plugin(AdminLTE)-->
-    <link rel="stylesheet" href="./css/adminlte.css" />
+    <link rel="stylesheet" href="css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
   </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="login-page bg-body-secondary">
+    <main class="login-box">
+      <h1 class="login-logo">
+        <a href="../index2.html"><b>Admin</b>LTE</a>
+      </h1>
+      <!-- /.login-logo -->
+      <div class="card">
+        <div class="card-body login-card-body">
+          <p class="login-box-msg">Sign in to start your session</p>
 
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!--begin::App Wrapper-->
-    <div class="app-wrapper">
-      <!--begin::Header-->
-        <?php include "header.php";?>
-      <!--end::Header-->
-      <!--begin::Sidebar-->
-        <?php include "sidebar.php";?>
-      <!--end::Sidebar-->
-      <!--begin::App Main-->
-      <main class="app-main">
-        <!--begin::App Content Header-->
-         <?php include "page.php";?>
-        <!--end::App Content-->
-      </main>
-      <!--end::App Main-->
-      <!--begin::Footer-->
-         <?php include "footer.php";?>
-      <!--end::Footer-->
-    </div>
-    <!--end::App Wrapper-->
-    <!--begin::Script-->
+          <form action="cek_login.php" method="post">
+            <label class="visually-hidden" for="loginEmail">Email</label>
+            <div class="input-group mb-3">
+              <input 
+              id="loginEmail" 
+              name="username"
+              type="text" 
+              class="form-control" 
+              placeholder="Username" />
+              <div class="input-group-text">
+                <span class="bi bi-envelope"></span>
+              </div>
+            </div>
+            <label class="visually-hidden" for="loginPassword">Password</label>
+            <div class="input-group mb-3">
+              <input
+                id="loginPassword"
+                name ="password"
+                type="password"
+                class="form-control"
+                placeholder="Password"
+              />
+              <div class="input-group-text">
+                <span class="bi bi-lock-fill"></span>
+              </div>
+            </div>
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-8">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
+                  <label class="form-check-label" for="flexCheckDefault"> Remember Me </label>
+                </div>
+              </div>
+              <!-- /.col -->
+              <div class="col-4">
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-primary">Sign In</button>
+                </div>
+              </div>
+              <!-- /.col -->
+            </div>
+            <!--end::Row-->
+          </form>
+
+          
+
+          <p class="mb-1">
+            <a href="forgot-password.html">I forgot my password</a>
+          </p>
+          <p class="mb-0">
+            <a href="register.html" class="text-center"> Register a new membership </a>
+          </p>
+        </div>
+        <!-- /.login-card-body -->
+      </div>
+    </main>
+    <!-- /.login-box -->
+
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
     <script
       src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.16.0/browser/overlayscrollbars.browser.es6.min.js"
@@ -142,7 +190,7 @@
       crossorigin="anonymous"
     ></script>
     <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
-    <script src="./js/adminlte.js"></script>
+    <script src="../js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
     <!--begin::OverlayScrollbars Configure-->
     <script>
@@ -181,250 +229,6 @@
      in <head> stays inline, because it must run before first paint. -->
     <!--end::Color Mode Toggle-->
 
-    <!-- OPTIONAL SCRIPTS -->
-
-    <!-- Chart.js + AdminLTE chart theme -->
-    <!--begin::Third Party Plugin(Chart.js)-->
-    <script
-      src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"
-      integrity="sha256-SERKgtTty1vsDxll+qzd4Y2cF9swY9BCq62i9wXJ9Uo="
-      crossorigin="anonymous"
-    ></script>
-    <!--end::Third Party Plugin(Chart.js)-->
-    <!--begin::Chart.js theme preset-->
-    <script>
-      // Styles every Chart.js chart on the page from AdminLTE's CSS variables —
-      // font, text, gridlines, tooltip and legend — and keeps them in step with the
-      // colour mode (ColorMode, the OS in auto mode, or your own code) and with
-      // `dir="rtl"`. Canvas can't read CSS, so the values are resolved here and
-      // re-applied to every chart whenever <html data-bs-theme> or dir changes.
-      (() => {
-        'use strict';
-        const { Chart } = globalThis;
-        if (!Chart) {
-          return;
-        }
-
-        const root = document.documentElement;
-        const cssVar = (name, fallback = '') =>
-          getComputedStyle(root).getPropertyValue(name).trim() || fallback;
-
-        // "#0d6efd" (or "#06f") + 0.3 -> "rgba(13, 110, 253, 0.3)"; anything else is returned as is.
-        const alpha = (color, opacity) => {
-          let hex = String(color).trim().replace(/^#/, '');
-          if (!/^[\da-f]{3}([\da-f]{3})?$/i.test(hex)) {
-            return color;
-          }
-
-          if (hex.length === 3) {
-            hex = [...hex].map((c) => c + c).join('');
-          }
-
-          const [r, g, b] = [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
-          return `rgba(${r}, ${g}, ${b}, ${opacity})`;
-        };
-
-        // Scriptable backgroundColor for area charts: the line colour fading to transparent.
-        const areaFill =
-          (color, from = 0.35, to = 0) =>
-          (context) => {
-            const { ctx, chartArea } = context.chart;
-            if (!chartArea) {
-              return alpha(color, from);
-            }
-
-            const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-            gradient.addColorStop(0, alpha(color, from));
-            gradient.addColorStop(1, alpha(color, to));
-            return gradient;
-          };
-
-        // The theme colours currently in Chart.defaults.
-        let applied = [];
-
-        const apply = () => {
-          const text = cssVar('--bs-secondary-color', '#6c757d');
-          const body = cssVar('--bs-body-color', '#212529');
-          const surface = cssVar('--bs-body-bg', '#fff');
-          const grid = `rgba(${cssVar('--bs-emphasis-color-rgb', '0, 0, 0')}, 0.08)`;
-          const rtl = root.getAttribute('dir') === 'rtl';
-          const d = Chart.defaults;
-          applied = [text, grid];
-
-          d.font.family = cssVar('--bs-body-font-family', d.font.family);
-          d.font.size = 12;
-          d.color = text;
-          d.borderColor = grid;
-          d.maintainAspectRatio = false;
-
-          d.scale.grid.color = grid;
-          d.scale.border.color = grid;
-          d.scale.ticks.padding = 8;
-          // Value axes float, category axes keep only their baseline.
-          d.set('scales.linear', { border: { display: false } });
-          d.set('scales.category', { grid: { display: false } });
-
-          d.elements.line.borderWidth = 2;
-          d.elements.point.radius = 0;
-          d.elements.point.hoverRadius = 5;
-          d.elements.point.hitRadius = 8;
-          d.elements.point.hoverBorderWidth = 2;
-          d.elements.point.borderColor = surface;
-          d.elements.bar.borderRadius = 4;
-          d.elements.arc.borderColor = surface;
-          d.elements.arc.borderWidth = 2;
-
-          const { legend, tooltip } = d.plugins;
-          legend.position = 'bottom';
-          legend.rtl = rtl;
-          Object.assign(legend.labels, {
-            color: body,
-            usePointStyle: true,
-            pointStyle: 'circle',
-            boxWidth: 8,
-            boxHeight: 8,
-            padding: 16,
-          });
-
-          Object.assign(tooltip, {
-            rtl,
-            backgroundColor: surface,
-            borderColor: cssVar('--bs-border-color', '#dee2e6'),
-            borderWidth: 1,
-            titleColor: cssVar('--bs-emphasis-color', '#000'),
-            bodyColor: body,
-            titleFont: { weight: '600' },
-            padding: 10,
-            cornerRadius: 6,
-            caretSize: 5,
-            boxPadding: 4,
-            usePointStyle: true,
-          });
-
-          // Line and bar charts share one tooltip per x value, like a dashboard should.
-          for (const type of ['line', 'bar']) {
-            Chart.overrides[type].interaction = { mode: 'index', intersect: false };
-          }
-        };
-
-        // Chart.js copies the scale defaults (tick, grid, border and title colours)
-        // into each chart's config when the chart is created, so new defaults alone
-        // never reach an existing chart's axes. Drop the copies that still hold the
-        // previous theme's colours; update() then copies the new ones in. Colours a
-        // chart set for itself are left alone.
-        const forgetThemeColors = (options, stale) => {
-          for (const [key, value] of Object.entries(options)) {
-            if (value && typeof value === 'object' && !Array.isArray(value)) {
-              forgetThemeColors(value, stale);
-            } else if (/color$/i.test(key) && stale.includes(value)) {
-              delete options[key];
-            }
-          }
-        };
-
-        const refresh = () => {
-          const stale = applied;
-          apply();
-          for (const chart of Object.values(Chart.instances)) {
-            forgetThemeColors(chart.config.options.scales || {}, stale);
-            chart.update('none');
-          }
-        };
-
-        apply();
-        new MutationObserver(refresh).observe(root, {
-          attributes: true,
-          attributeFilter: ['data-bs-theme', 'dir'],
-        });
-        // The web font may arrive after the first draw; redraw so labels use it.
-        document.fonts?.addEventListener('loadingdone', refresh);
-
-        // Helpers for the page's own chart code.
-        // eslint-disable-next-line unicorn/no-global-object-property-assignment
-        globalThis.lteChartTheme = { cssVar, alpha, areaFill, refresh };
-      })();
-    </script>
-    <!--end::Chart.js theme preset-->
-
-    <script>
-      // NOTICE!! DO NOT USE ANY OF THIS JAVASCRIPT
-      // IT'S ALL JUST JUNK FOR DEMO
-      // ++++++++++++++++++++++++++++++++++++++++++
-
-      new Chart(document.querySelector('#visitors-chart'), {
-        type: 'line',
-        data: {
-          labels: ['22th', '23th', '24th', '25th', '26th', '27th', '28th'],
-          datasets: [
-            {
-              label: 'High - 2023',
-              data: [100, 120, 170, 167, 180, 177, 160],
-              borderColor: '#0d6efd',
-              backgroundColor: '#0d6efd',
-              pointRadius: 3,
-              tension: 0.4,
-            },
-            {
-              label: 'Low - 2023',
-              data: [60, 80, 70, 67, 80, 77, 100],
-              borderColor: '#adb5bd',
-              backgroundColor: '#adb5bd',
-              pointRadius: 3,
-              tension: 0.4,
-            },
-          ],
-        },
-        options: {
-          plugins: {
-            legend: {
-              display: false,
-            },
-          },
-        },
-      });
-
-      new Chart(document.querySelector('#sales-chart'), {
-        type: 'bar',
-        data: {
-          labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
-          datasets: [
-            {
-              label: 'Net Profit',
-              data: [44, 55, 57, 56, 61, 58, 63, 60, 66],
-              backgroundColor: '#0d6efd',
-            },
-            {
-              label: 'Revenue',
-              data: [76, 85, 101, 98, 87, 105, 91, 114, 94],
-              backgroundColor: '#20c997',
-            },
-            {
-              label: 'Free Cash Flow',
-              data: [35, 41, 36, 26, 45, 48, 52, 53, 41],
-              backgroundColor: '#ffc107',
-            },
-          ],
-        },
-        options: {
-          datasets: {
-            bar: {
-              categoryPercentage: 0.55,
-              barPercentage: 0.9,
-            },
-          },
-          plugins: {
-            legend: {
-              display: false,
-            },
-            tooltip: {
-              callbacks: {
-                label: (context) => ` ${context.dataset.label}: $ ${context.parsed.y} thousands`,
-              },
-            },
-          },
-        },
-      });
-    </script>
     <!--end::Script-->
   </body>
   <!--end::Body-->

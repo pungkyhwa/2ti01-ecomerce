@@ -7,7 +7,7 @@
         <div class="col-sm-6">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb float-sm-end">
-            <li class="breadcrumb-item"><a href="index.php?page=home">Home</a></li>
+            <li class="breadcrumb-item"><a href="media.php?page=home">Home</a></li>
             <li class="breadcrumb-item active" aria-current="page">Tampil Data BANK</li>
             </ol>
         </nav>
@@ -27,7 +27,7 @@
                 <div class="row">
                     <div class="col-md-6">menampilkan data bank </div>
                     <div class="col-md-6">
-                       <a href="index.php?page=halaman/bank/tambah"><button class="btn btn-success">tambah</button></a> 
+                       <a href="media.php?page=halaman/bank/tambah"><button class="btn btn-success">tambah</button></a> 
                     </div>
                 </div>
             
@@ -56,9 +56,9 @@
                             <td><?php echo $row['nm_bank'];?></td>
                             <td><?php echo $row['singkatan_bank'];?></td>
                             <td>
-                                <a href="index.php?page=halaman/bank/edit&id=<?php echo $row['id_bank']?>">edit</a> 
+                                <a href="media.php?page=halaman/bank/edit&id=<?php echo $row['id_bank']?>">edit</a> 
                                 | 
-                                <a href="index.php?page=halaman/bank/hapus&id=<?php echo $row['id_bank']?>">hapus</a>
+                                <a href="media.php?page=halaman/bank/hapus&id=<?php echo $row['id_bank']?>">hapus</a>
                             </td>
                         </tr>
                         <?php $no++; }?>

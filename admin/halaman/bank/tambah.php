@@ -7,7 +7,7 @@ if(isset($_POST['submit'])){
 
   $query = mysqli_query($conn,"INSERT INTO bank (nm_bank, singkatan_bank) VALUES ('$input_nm_bank','$input_nm_bank_singkatan')");
 
-  echo "<script type='text/javascript'>alert('berhasil di input ');  window.location.href = 'index.php?page=halaman/bank/tampil'; </script>";
+  echo "<script type='text/javascript'>alert('berhasil di input ');  window.location.href = 'media.php?page=halaman/bank/tampil'; </script>";
 
   // echo $input_nm_bank;
   // echo $input_nm_bank_singkatan;
@@ -26,7 +26,7 @@ if(isset($_POST['submit'])){
               <div class="col-sm-6">
                 <nav aria-label="breadcrumb">
                   <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="index.php?page=home">Home</a></li>
+                    <li class="breadcrumb-item"><a href="media.php?page=home">Home</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Tambah BANK</li>
                   </ol>
                 </nav>

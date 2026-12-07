@@ -7,7 +7,7 @@ if(isset($_POST['submit'])){
 
   $query = mysqli_query($conn,"INSERT INTO model_barang (nm_model, keterangan) VALUES ('$input_nm_model','$input_keterangan')");
 
-  echo "<script type='text/javascript'>alert('berhasil di input ');  window.location.href = 'index.php?page=halaman/model/tampil'; </script>";
+  echo "<script type='text/javascript'>alert('berhasil di input ');  window.location.href = 'media.php?page=halaman/model/tampil'; </script>";
 }
 
 ?>
@@ -20,7 +20,7 @@ if(isset($_POST['submit'])){
               <div class="col-sm-6">
                 <nav aria-label="breadcrumb">
                   <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="index.php?page=home">Home</a></li>
+                    <li class="breadcrumb-item"><a href="media.php?page=home">Home</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Tambah BANK</li>
                   </ol>
                 </nav>
